@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { ROUTES } from '../../../routes/routesPath';
 import { getProjects } from '../../../services/dashboardService';
+import { apiAssetUrl } from '../../../config/api';
 import './Home.css';
 import realEstateImg from '../../../assets/ecosystem/real-estate.jpg';
 import fuelEnergyImg from '../../../assets/ecosystem/fuel-energy.jpg';
@@ -385,9 +386,28 @@ export default function Home() {
           <div className="projects-grid" ref={projectsViewportRef}>
             {[...projects].sort((first, second) => Number(second.id) - Number(first.id)).map((project) => {
               const category = project.category || 'Project';
-              const image = project.photos?.[0];
+              const image = apiAssetUrl(project.photos?.[0]);
+              const projectId = project.id ?? project._id;
               return (
-                <article className="project-card" key={project.id}>
+                <article
+                  className="project-card"
+                  key={projectId ?? project.name}
+                  role="link"
+                  tabIndex={0}
+                  aria-label={`View details of ${project.name || 'project'}`}
+                  onClick={(event) => {
+                    if (projectId != null && !event.target.closest('button, a')) {
+                      navigate(`${ROUTES.PROJECTS}/${projectId}`);
+                    }
+                  }}
+                  onKeyDown={(event) => {
+                    if (projectId == null || event.target.closest('button, a')) return;
+                    if (event.key === 'Enter' || event.key === ' ') {
+                      event.preventDefault();
+                      navigate(`${ROUTES.PROJECTS}/${projectId}`);
+                    }
+                  }}
+                >
                   <div className={`project-img ${projectCategoryClasses[category] || 'proj-real-estate'}`}>
                     {image ? (
                       <img className="project-img-photo" src={image} alt={project.name || 'Project'} loading="lazy" />
@@ -411,7 +431,14 @@ export default function Home() {
                         </div>
                       </div>
                     </div>
-                    <button className="project-cta" type="button" onClick={() => navigate(ROUTES.BASIC_INFO)}>
+                    <button
+                      className="project-cta"
+                      type="button"
+                      onClick={(event) => {
+                        event.stopPropagation();
+                        navigate(ROUTES.BASIC_INFO);
+                      }}
+                    >
                       Invest Now
                     </button>
                   </div>

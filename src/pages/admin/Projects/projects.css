@@ -426,3 +426,17 @@
 
 .units-area-hint { display: block; margin-top: 4px; font-size: 12px; color: #0b6b3a; }
 .land-calculator-addrow { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 13px; color: #334e68; }
+
+.project-deed-hint {
+  margin: 0;
+  color: #5b6879;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+/* Sale Deed detail rows stack on phones/tablets */
+@media (max-width: 640px) {
+  .project-editor-form .project-form-row {
+    grid-template-columns: 1fr;
+  }
+}

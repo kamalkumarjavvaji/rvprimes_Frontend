@@ -6,7 +6,8 @@ import PublicLayout from '../layouts/PublicLayout';
 import InvestorLayout from '../layouts/InvestorLayout';
 import AdminLayout from '../layouts/AdminLayout';
 import Home from '../pages/public/home/Home';
-import Projects from '../pages/public/Projects';
+import ViewProjects from '../pages/public/ViewProjects/ViewProjects';
+import ProjectDetails from '../pages/public/projects/ProjectDetails';
 import AboutUs from '../pages/public/about/AboutUs';
 import PublicInfoPage from '../pages/public/publicinfo/PublicInfoPage';
 import Sitemap from '../pages/public/sitemap/Sitemap';
@@ -129,8 +130,13 @@ function AppRoutes() {
         <Route path={ROUTES.TERMS_OF_USE.slice(1)} element={<LegalPage />} />
         <Route
           path={ROUTES.PROJECTS.slice(1)}
-          element={<Projects />}
+          element={<ViewProjects />}
         />
+        <Route
+          path={`${ROUTES.PROJECTS.slice(1)}/:projectId`}
+          element={<ProjectDetails />}
+        />
+
         <Route path={ROUTES.CONTACT.slice(1)} element={<PublicInfoPage />} />
       </Route>
 
@@ -279,6 +285,11 @@ function AppRoutes() {
         <Route
           path="settings"
           element={<AdminDashboard initialPage="Settings" />}
+        />
+
+        <Route
+          path="configurations"
+          element={<AdminDashboard initialPage="Configurations" />}
         />
 
         <Route

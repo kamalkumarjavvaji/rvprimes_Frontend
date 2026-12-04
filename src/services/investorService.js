@@ -1,4 +1,4 @@
-const API_URL = "http://localhost:5000/api";
+import { API_URL, apiAssetUrl } from "../config/api";
 
 const request = async (path, options = {}) => {
   let session;
@@ -47,5 +47,5 @@ export const createInvestorSupportTicket = (ticket) => request("/investor/suppor
 
 export const investorDocumentUrl = (url) => {
   if (!url) return "";
-  return /^(https?:|blob:|data:)/.test(url) ? url : `http://localhost:5000${url}`;
+  return apiAssetUrl(url);
 };

@@ -1,5 +1,4 @@
-const API_ORIGIN = "http://localhost:5000";
-const API_URL = `${API_ORIGIN}/api`;
+import { API_URL, apiAssetUrl } from "../config/api";
 
 export const getUsers = async () => {
   const response = await fetch(`${API_URL}/users`);
@@ -102,7 +101,7 @@ export const updateUserKycStatus = async (userId, kycStatus) => {
 // The backend returns a relative path such as /api/kyc/face-photo/<id>.jpg; this makes it a full address.
 export const faceImageUrl = (path) => {
   if (!path) return "";
-  return /^(https?:|blob:|data:)/.test(path) ? path : `${API_ORIGIN}${path}`;
+  return apiAssetUrl(path);
 };
 
 export const uploadFacePhoto = async (blob) => {
