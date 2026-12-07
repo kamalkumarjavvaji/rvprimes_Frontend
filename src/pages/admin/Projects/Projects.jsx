@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import ProjectOverview from "../../../components/ProjectOverview/ProjectOverview";
 import { createProject, getProjects, updateProject } from "../../../services/dashboardService";
+import { apiAssetUrl } from "../../../config/api";
 import { ROUTES } from "../../../routes/routesPath";
 import {
   AREA_UNITS,
@@ -386,11 +387,33 @@ function ProjectsPage({ mode = "list", onProjectCreated = () => {}, onProjectUpd
               </fieldset>}
               {mode === "edit" && (form.photos?.length > 0 || form.videos?.length > 0) && (
                 <div className="project-existing-media">
-                  <strong>Current media</strong>
-                  {[...(form.photos || []), ...(form.videos || [])].map((url) => (
-                    <a key={url} href={url} target="_blank" rel="noreferrer">{url.split("/").pop()}</a>
-                  ))}
-                  <span>Media files are unchanged when editing project details.</span>
+                  <div className="project-existing-media-heading">
+                    <strong>Current media</strong>
+                    <span>Saved files stay attached when you edit project details.</span>
+                  </div>
+                  <div className="project-existing-media-grid">
+                    {[...(form.photos || []), ...(form.videos || [])].map((url) => {
+                      const assetUrl = apiAssetUrl(url);
+                      const rawFileName = url.split(/[/?#]/).filter(Boolean).pop() || "Project media";
+                      let fileName = rawFileName;
+                      try {
+                        fileName = decodeURIComponent(rawFileName);
+                      } catch {
+                        // Keep the original filename when a legacy URL has malformed escaping.
+                      }
+                      const isVideo = /\.(mp4|webm|mov)(?:[?#]|$)/i.test(url);
+                      return (
+                        <a className="project-existing-media-item" key={url} href={assetUrl} target="_blank" rel="noreferrer">
+                          {isVideo ? (
+                            <video src={assetUrl} muted preload="metadata" aria-label={fileName} />
+                          ) : (
+                            <img src={assetUrl} alt={fileName} loading="lazy" />
+                          )}
+                          <span>{fileName}</span>
+                        </a>
+                      );
+                    })}
+                  </div>
                 </div>
               )}
               <div className="project-form-row">

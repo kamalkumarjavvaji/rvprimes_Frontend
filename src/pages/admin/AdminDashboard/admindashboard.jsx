@@ -117,7 +117,7 @@ function AdminDashboard({ initialPage = "Dashboard" }) {
       sessionStorage.removeItem("adminSession");
       setAdminSession(null);
       setAdminAuthStatus("unauthenticated");
-      navigate(ROUTES.EMPLOYEE_LOGIN, { replace: true });
+      navigate(ROUTES.HOME, { replace: true });
     }
   };
 

@@ -45,6 +45,12 @@ export const createInvestorSupportTicket = (ticket) => request("/investor/suppor
   body: JSON.stringify(ticket)
 });
 
+export const getInvestorAccessStatus = () => request("/investor/access-status");
+export const processInvestorSelfPayment = (payload) => request("/investor/process-payment", {
+  method: "POST",
+  body: JSON.stringify(payload)
+});
+
 export const investorDocumentUrl = (url) => {
   if (!url) return "";
   return apiAssetUrl(url);

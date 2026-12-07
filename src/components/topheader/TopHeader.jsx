@@ -44,7 +44,7 @@ function TopHeader({ user, role = "admin", notificationCount = 0, mobileMenuOpen
             {mobileMenuOpen ? <FiX aria-hidden="true" /> : <FiMenu aria-hidden="true" />}
           </button>
         )}
-        <div className="mobile-title">RV Prime Assets</div>
+        <div className="mobile-title">Bhoomani Holdings</div>
       </div>
 
       <UniversalSearch role={role} />

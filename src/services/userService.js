@@ -123,3 +123,28 @@ export const saveReviewerFacePhoto = async (userId, angle, photo) => {
   if (!response.ok) throw new Error(result.message || "Unable to save the face photo");
   return result;
 };
+
+export const getInvestorHoldingsForAdmin = async (userId) => {
+  const session = JSON.parse(sessionStorage.getItem("adminSession") || sessionStorage.getItem("employeeSession") || "null");
+  const response = await fetch(`${API_URL}/admin/investors/${userId}/holdings`, {
+    headers: session?.accessToken ? { Authorization: `Bearer ${session.accessToken}` } : {}
+  });
+  const result = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error(result.message || "Unable to load investor ownership details");
+  return result;
+};
+
+export const processInvestorPayment = async (userId, payload) => {
+  const session = JSON.parse(sessionStorage.getItem("adminSession") || sessionStorage.getItem("employeeSession") || "null");
+  const response = await fetch(`${API_URL}/admin/investors/${userId}/process-payment`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      ...(session?.accessToken ? { Authorization: `Bearer ${session.accessToken}` } : {})
+    },
+    body: JSON.stringify(payload)
+  });
+  const result = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error(result.message || "Unable to process payment");
+  return result;
+};
