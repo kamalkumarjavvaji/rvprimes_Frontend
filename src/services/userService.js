@@ -34,6 +34,22 @@ export const createUser = async (basicInfo, addressInfo, credentials) => {
   return result;
 };
 
+
+export const markUserBasicDetailsViewed = async (userId) => {
+  const session = JSON.parse(sessionStorage.getItem("adminSession") || sessionStorage.getItem("employeeSession") || "null");
+  const response = await fetch(`${API_URL}/users/${userId}/basic-details-viewed`, {
+    method: "PATCH",
+    headers: {
+      "Content-Type": "application/json",
+      ...(session?.accessToken ? { Authorization: `Bearer ${session.accessToken}` } : {})
+    }
+  });
+  const result = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error(result.message || "Unable to mark user details as viewed");
+  window.dispatchEvent(new Event("pending-user-count-updated"));
+  return result;
+};
+
 export const updateUserApprovalStatus = async (userId, approvalStatus) => {
   const session = JSON.parse(sessionStorage.getItem("adminSession") || sessionStorage.getItem("employeeSession") || "null");
   const response = await fetch(`${API_URL}/users/${userId}/status`, {
@@ -146,5 +162,15 @@ export const processInvestorPayment = async (userId, payload) => {
   });
   const result = await response.json().catch(() => ({}));
   if (!response.ok) throw new Error(result.message || "Unable to process payment");
+  return result;
+};
+
+export const getUserBankAccounts = async (userId) => {
+  const session = JSON.parse(sessionStorage.getItem("adminSession") || sessionStorage.getItem("employeeSession") || "null");
+  const response = await fetch(`${API_URL}/staff/users/${userId}/bank-accounts`, {
+    headers: session?.accessToken ? { Authorization: `Bearer ${session.accessToken}` } : {}
+  });
+  const result = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error(result.message || "Unable to load bank accounts");
   return result;
 };

@@ -29,7 +29,7 @@ const normalizeKycStatus = (status) => {
   return status || "Not submitted";
 };
 
-export default function Users({ basePath = ROUTES.ADMIN_USERS } = {}) {
+export default function Users({ basePath = ROUTES.ADMIN_USERS, title = "Users", addLabel = "Add Users" } = {}) {
   const navigate = useNavigate();
   const [users, setUsers] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -62,8 +62,13 @@ export default function Users({ basePath = ROUTES.ADMIN_USERS } = {}) {
     <section className="users-content">
       <div className="dashboard-card users-card">
         <div className="users-heading">
-          <h1>Users</h1>
-          <span>{users.length} registered</span>
+          <div className="users-heading-text">
+            <h1>{title}</h1>
+            <span>{users.length} registered</span>
+          </div>
+          <button type="button" className="users-add-button" onClick={() => navigate(`${basePath}/new`)}>
+            <span aria-hidden="true">+</span> {addLabel}
+          </button>
         </div>
         {error && <p className="users-error" role="alert">{error}</p>}
         {loading ? (
@@ -91,12 +96,15 @@ export default function Users({ basePath = ROUTES.ADMIN_USERS } = {}) {
                     key={user.id}
                     className="user-table-row"
                     tabIndex={0}
-                    onDoubleClick={() => openUserDetails(user.id)}
+                    onClick={() => openUserDetails(user.id)}
                     onKeyDown={(event) => {
-                      if (event.key === "Enter") openUserDetails(user.id);
+                      if (event.key === "Enter" || event.key === " ") {
+                        event.preventDefault();
+                        openUserDetails(user.id);
+                      }
                     }}
                   >
-                    <td>{user.investorId || "-"}</td>
+                    <td className="users-id">{user.investorId ? <span className="id-chip">{user.investorId}</span> : "-"}</td>
                     <td>{user.fullName}</td>
                     <td>{user.email}</td>
                     <td>{user.mobileNumber}</td>

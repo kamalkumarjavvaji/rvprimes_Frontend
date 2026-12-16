@@ -253,6 +253,11 @@ function AppRoutes() {
         />
 
         <Route
+          path="users/new"
+          element={<AdminDashboard initialPage="Add User" />}
+        />
+
+        <Route
           path="users/:userId"
           element={<AdminDashboard initialPage="User Details" />}
         />
@@ -293,6 +298,11 @@ function AppRoutes() {
         />
 
         <Route
+          path="bank-approvals"
+          element={<AdminDashboard initialPage="Bank Approvals" />}
+        />
+
+        <Route
           path="settings"
           element={<AdminDashboard initialPage="Settings" />}
         />
@@ -300,6 +310,11 @@ function AppRoutes() {
         <Route
           path="configurations"
           element={<AdminDashboard initialPage="Configurations" />}
+        />
+
+        <Route
+          path="home-configurations"
+          element={<AdminDashboard initialPage="Home Configurations" />}
         />
 
         <Route
